@@ -1,23 +1,20 @@
 import json,os,re
 W=lambda s:re.findall(r'\w+',s)
 L=lambda s:[x.lower()for x in W(s)]
+N=lambda s:[x for x in W(s)if x!='I'and x[0].isupper()]
 E=os.environ.get
 I=E('MAKEFUN_INPUT_DIR','/input')
 O=E('MAKEFUN_OUTPUT_DIR','/output')
 f=os.listdir(I)[0]
-c=json.load(open(I+'/'+f,encoding='utf-8'))
-n,m,h,g=c.values()
+n,m,h,g=json.load(open(I+'/'+f,'rb')).values()
 t='happy yay sad hug tired nap anxious calm angry vent excited hype lonely alone bored game'.split()
 w=t[t.index(m)+1]
-s={x for x in L(g)if len(x)>2}
+s=set(L(g))
 R=[];p=''
 for l in h:
  if l[0]=='u':
-  v=W(l[6:])
-  if any(len(x)>2 and x.lower()in s for x in v):
-   for x in v:
-    if x!='I'and x[0].isupper()and x not in R:R.append(x)
+  if any(len(x)>2 and x.lower()in s for x in W(l[6:])):R+=N(l[6:])
  else:p=l[11:]
-r=f"{n}, {w}!"+(f" I recall {' '.join(R)}."if R else"")
+r=f"{n}, {w}!"+(f" I recall {' '.join(dict.fromkeys(R))}."if R else"")
 if p and L(r)==L(p):r+=' again'
-open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':r,'remember':[*dict.fromkeys(x for x in W(g)if x!='I'and x[0].isupper())]}))
+open(O+'/'+f[:-2]+'out','w').write(json.dumps({'reply':r,'remember':[*dict.fromkeys(N(g))]}))
