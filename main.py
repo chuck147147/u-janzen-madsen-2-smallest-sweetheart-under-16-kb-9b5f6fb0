@@ -18,6 +18,6 @@ for l in h:
    for x in v:
     if x!='I'and x[0].isupper()and x not in R:R.append(x)
  else:p=l[11:]
-r=f"Oh {n}, {w}!"+(" I remember "+" ".join(R)+"."if R else"")
+r=f"{n}, {w}!"+(f" I recall {' '.join(R)}."if R else"")
 if p and L(r)==L(p):r+=' again'
-open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':r,'remember':list(dict.fromkeys(x for x in W(g)if x!='I'and x[0].isupper()))})+'\n')
+open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':r,'remember':[*dict.fromkeys(x for x in W(g)if x!='I'and x[0].isupper())]}))
